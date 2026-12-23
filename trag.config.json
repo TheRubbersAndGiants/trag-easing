@@ -1,0 +1,7 @@
+{
+  "name": "trag-easing",
+  "version": "1.0.0",
+  "description": "Smooth animation and game easing curves for TRAGScript",
+  "main": "index.trag",
+  "dependencies": {}
+}

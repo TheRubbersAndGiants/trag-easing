@@ -1,0 +1,63 @@
+// Smooth animation and game easing functions for TRAGScript
+// Install: lav add TheRubbersAndGiants/trag-easing
+
+export fn clamp01(t: double): double {
+  if t < 0.0 { return 0.0 }
+  if t > 1.0 { return 1.0 }
+  return t
+}
+
+export fn linear(t: double): double {
+  return clamp01(t)
+}
+
+export fn easeInQuad(t: double): double {
+  const x = clamp01(t)
+  return x * x
+}
+
+export fn easeOutQuad(t: double): double {
+  const x = clamp01(t)
+  return 1.0 - (1.0 - x) * (1.0 - x)
+}
+
+export fn easeInOutQuad(t: double): double {
+  const x = clamp01(t)
+  if x < 0.5 { return 2.0 * x * x }
+  return 1.0 - Math.pow(-2.0 * x + 2.0, 2.0) / 2.0
+}
+
+export fn easeOutCubic(t: double): double {
+  const x = clamp01(t)
+  return 1.0 - Math.pow(1.0 - x, 3.0)
+}
+
+export fn easeOutBounce(t: double): double {
+  var x = clamp01(t)
+  const n1 = 7.5625
+  const d1 = 2.75
+  if x < 1.0 / d1 {
+    return n1 * x * x
+  } elsif x < 2.0 / d1 {
+    x -= 1.5 / d1
+    return n1 * x * x + 0.75
+  } elsif x < 2.5 / d1 {
+    x -= 2.25 / d1
+    return n1 * x * x + 0.9375
+  } else {
+    x -= 2.625 / d1
+    return n1 * x * x + 0.984375
+  }
+}
+
+export fn smoothstep(edge0: double, edge1: double, x: double): double {
+  const t = clamp01((x - edge0) / (edge1 - edge0))
+  return t * t * (3.0 - 2.0 * t)
+}
+
+export fn pingPong(t: double, length: double = 1.0): double {
+  const span = length * 2.0
+  const mod = t - Math.floor(t / span) * span
+  if mod <= length { return mod }
+  return span - mod
+}

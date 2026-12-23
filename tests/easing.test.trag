@@ -1,0 +1,26 @@
+import { test, describe, assertEqual, assert } from "trag/test"
+import { clamp01, easeInQuad, easeOutQuad, easeInOutQuad, easeOutBounce, smoothstep, pingPong } from "../index.trag"
+
+describe("trag-easing", () => {
+  test("clamp01 bounds values", () => {
+    assertEqual(clamp01(-0.5), 0.0)
+    assertEqual(clamp01(1.5), 1.0)
+    assertEqual(clamp01(0.4), 0.4)
+  })
+
+  test("quad easing endpoints", () => {
+    assertEqual(easeInQuad(0.0), 0.0)
+    assertEqual(easeInQuad(1.0), 1.0)
+    assertEqual(easeOutQuad(0.0), 0.0)
+    assertEqual(easeOutQuad(1.0), 1.0)
+    assertEqual(easeInOutQuad(0.5), 0.5)
+  })
+
+  test("bounce and pingPong", () => {
+    assertEqual(easeOutBounce(0.0), 0.0)
+    assertEqual(easeOutBounce(1.0), 1.0)
+    assertEqual(pingPong(0.25, 1.0), 0.25)
+    assertEqual(pingPong(1.25, 1.0), 0.75)
+    assert(smoothstep(0.0, 1.0, 0.5) is 0.5)
+  })
+})
